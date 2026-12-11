@@ -14,6 +14,7 @@ import me.rexsystems.rexQuests.quest.QuestService;
 import me.rexsystems.rexQuests.quest.QuestStore;
 import me.rexsystems.rexQuests.quest.QuestType;
 import me.rexsystems.rexQuests.util.SchedulerUtils;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -25,6 +26,7 @@ import java.util.List;
 
 public final class RexQuests extends JavaPlugin {
 
+    private static final int BSTATS_PLUGIN_ID = 36009;
     private static final long MINUTE_TICKS = 20L * 60L;
     private static final long CLEANUP_TICKS = MINUTE_TICKS * 5L;
 
@@ -64,6 +66,7 @@ public final class RexQuests extends JavaPlugin {
         }
 
         startTasks();
+        new Metrics(this, BSTATS_PLUGIN_ID);
 
         // Vault economies often register late, so check once the server has finished starting.
         SchedulerUtils.runSyncLater(this, () -> {
