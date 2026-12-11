@@ -1,0 +1,23 @@
+name: RexQuests
+version: '${project.version}'
+main: me.rexsystems.rexQuests.RexQuests
+api-version: '1.21'
+folia-supported: true
+authors: [RexSystems]
+description: Daily and weekly quests with a menu, rewards and placeholders
+website: https://rexsystems.me
+softdepend: [PlaceholderAPI, Vault]
+
+commands:
+  rexquests:
+    description: Open your daily and weekly quests
+    aliases: [quests, quest, rquests]
+    usage: /rexquests <help|list|reset|complete|reload>
+
+permissions:
+  rexquests.use:
+    description: Open the quest menu and list
+    default: true
+  rexquests.admin:
+    description: Reset and finish quests for players, and reload RexQuests
+    default: op

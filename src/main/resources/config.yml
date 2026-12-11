@@ -1,0 +1,182 @@
+config-version: 1
+
+settings:
+  # Time zone used for resets, for example Europe/Bucharest. Leave empty for the server's time zone.
+  timezone: ""
+  # short = 1.5K / 2.3M, full = 1,500 / 2,300,000
+  number-format: short
+  # How money looks in messages and the menu. {amount} is the formatted number.
+  currency-format: "${amount}"
+  # Pay rewards the moment a quest is finished. When false, players click the quest in /quests to claim it.
+  auto-claim: true
+  # Show progress in the action bar while a quest moves.
+  progress-actionbar: true
+  # Worlds where no quest progress counts.
+  disabled-worlds: []
+  # Progress made in creative or spectator mode doesn't count.
+  ignore-creative: true
+  # Tell everyone online when a player finishes a quest.
+  broadcast-complete: false
+  # Minutes between saves of changed player data. Data is also saved when a player leaves.
+  save-interval-minutes: 5
+
+daily:
+  # How many daily quests each player gets from the daily pool in quests.yml.
+  amount: 3
+  # When daily quests start over, 24-hour time.
+  reset-time: "00:00"
+
+weekly:
+  amount: 3
+  reset-day: MONDAY
+  reset-time: "00:00"
+
+anti-abuse:
+  # Blocks a player placed don't count for break quests. Ripe crops always count.
+  ignore-placed-blocks: true
+  # How long a placed block is remembered.
+  placed-block-memory-minutes: 120
+  # Mobs from spawners count for kill quests.
+  count-spawner-mobs: true
+  # Killing the same player again within this many seconds doesn't count. 0 = off.
+  player-kill-cooldown-seconds: 300
+  # Walk quests only count movement on foot (not flying, gliding or riding).
+  walk-on-foot-only: true
+
+# Extra reward for finishing every quest of a period. Same keys as a quest's rewards.
+bonus:
+  daily:
+    money: 0
+    commands: []
+  weekly:
+    money: 0
+    commands: []
+
+progress-bar:
+  length: 10
+  symbol: "■"
+  done-color: "<green>"
+  left-color: "<dark_gray>"
+
+menu:
+  title: "<dark_gray>Quests"
+  rows: 6
+  filler: BLACK_STAINED_GLASS_PANE
+  # Quests are centred in these slots. Extra quests beyond the slot count are not shown.
+  daily-slots: [10, 11, 12, 13, 14, 15, 16]
+  weekly-slots: [28, 29, 30, 31, 32, 33, 34]
+  daily-header:
+    slot: 4
+    material: CLOCK
+    name: "<yellow>Daily quests"
+    lore:
+      - "<gray>Finished: <white>{completed}/{total}"
+      - "<gray>New quests in <white>{reset}"
+  weekly-header:
+    slot: 22
+    material: NETHER_STAR
+    name: "<light_purple>Weekly quests"
+    lore:
+      - "<gray>Finished: <white>{completed}/{total}"
+      - "<gray>New quests in <white>{reset}"
+  stats:
+    slot: 45
+    material: PLAYER_HEAD
+    name: "<gold>{player}"
+    lore:
+      - "<gray>Daily quests finished: <white>{daily}"
+      - "<gray>Weekly quests finished: <white>{weekly}"
+      - "<gray>All quests finished: <white>{total}"
+  close:
+    slot: 49
+    material: BARRIER
+    name: "<red>Close"
+  quest:
+    name: "{name}"
+    # {description} and {rewards} on their own line expand to several lines.
+    lore:
+      - "{description}"
+      - ""
+      - "<gray>Progress: <white>{progress}/{goal} <dark_gray>({percent}%)"
+      - "{bar}"
+      - ""
+      - "<gray>Rewards:"
+      - "{rewards}"
+      - ""
+      - "{status}"
+    status-open: "<yellow>In progress"
+    status-claim: "<green>Click to claim your reward"
+    status-done: "<green>Finished"
+    # Item for finished quests. Empty keeps the quest's own icon.
+    completed-material: ""
+    glow-when-done: true
+    # Reward line used when a quest has money but no display lines.
+    money-line: "<gold>{money}"
+
+# Use vanilla sound keys, for example entity.player.levelup
+sounds:
+  open:
+    enabled: true
+    sound: block.chest.open
+    volume: 0.6
+    pitch: 1.2
+  complete:
+    enabled: true
+    sound: entity.player.levelup
+    volume: 1.0
+    pitch: 1.2
+  claim:
+    enabled: true
+    sound: entity.experience_orb.pickup
+    volume: 1.0
+    pitch: 1.0
+  bonus:
+    enabled: true
+    sound: ui.toast.challenge_complete
+    volume: 0.8
+    pitch: 1.0
+  reset:
+    enabled: true
+    sound: block.note_block.pling
+    volume: 0.8
+    pitch: 1.4
+
+messages:
+  prefix: "<gray>[<gold>Quests</gold>]</gray> "
+  period-daily: "Daily"
+  period-weekly: "Weekly"
+  help-header: "<prefix><white>RexQuests"
+  help:
+    - "<gray>/quests <dark_gray>- <gray>open your quests"
+    - "<gray>/quests list <dark_gray>- <gray>show your quests in chat"
+  admin-help:
+    - "<gray>/quests reset <player> [daily|weekly|all] <dark_gray>- <gray>give new quests"
+    - "<gray>/quests complete <player> <quest> <dark_gray>- <gray>finish an open quest"
+    - "<gray>/quests reload <dark_gray>- <gray>reload config.yml and quests.yml"
+  no-permission: "<prefix><red>You can't do that."
+  players-only: "<prefix><red>Only a player can do that."
+  unknown-player: "<prefix><red>{player} is not online."
+  loading: "<prefix><gray>Your quests are still loading. Try again in a moment."
+  reload: "<prefix><green>RexQuests reloaded with {daily} daily and {weekly} weekly quests."
+  # {name} {progress} {goal} {percent}
+  progress-actionbar: "{name} <gray>{progress}/{goal}"
+  quest-complete: "<prefix><green>Quest finished: {name}"
+  quest-complete-claim: "<prefix><green>Quest finished: {name}<green>. Open <white>/quests</white> to claim your reward."
+  quest-complete-broadcast: "<prefix><white>{player} <gray>finished the quest {name}<gray>."
+  reward-claimed: "<prefix><green>Reward claimed for {name}<green>."
+  bonus-daily: "<prefix><gold>You finished every daily quest!"
+  bonus-weekly: "<prefix><gold>You finished every weekly quest!"
+  new-quests-daily: "<prefix><gray>You have new daily quests. <white>/quests"
+  new-quests-weekly: "<prefix><gray>You have new weekly quests. <white>/quests"
+  # {period} {reset} {completed} {total}
+  list-header: "<prefix><white>{period} quests <gray>{completed}/{total}, new in {reset}"
+  # {name} {progress} {goal} {percent} {bar} {status}
+  list-line: "<dark_gray>- {name} <gray>{progress}/{goal} {status}"
+  list-status-open: ""
+  list-status-claim: "<green>(claim in /quests)"
+  list-status-done: "<green>✔"
+  usage-reset: "<prefix><gray>Use <white>/quests reset <player> [daily|weekly|all]<gray>."
+  usage-complete: "<prefix><gray>Use <white>/quests complete <player> <quest><gray>."
+  admin-reset: "<prefix><gray>Gave <white>{player} <gray>new {period} quests."
+  admin-complete: "<prefix><gray>Finished <white>{quest} <gray>for <white>{player}<gray>."
+  admin-no-quest: "<prefix><red>{player} has no open quest called {quest}."

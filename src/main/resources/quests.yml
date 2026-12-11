@@ -1,0 +1,336 @@
+# The quest pool. Each player gets random quests from here when a period starts
+# (how many is set in config.yml). This file is never changed by updates, so
+# quests you delete stay deleted. Run /quests reload after editing.
+#
+# Keys for each quest:
+#   type: BREAK_BLOCK, PLACE_BLOCK, KILL_MOB, KILL_PLAYER, FISH, CRAFT, SMELT,
+#         ENCHANT, BREED, TAME, SHEAR, CONSUME, WALK (blocks), PLAY_TIME (minutes), GAIN_XP (points)
+#   targets: material or entity names that count. Leave out to count anything.
+#            A * matches any text, so "*_LOG" is every log.
+#   amount: how many to reach
+#   weight: how often it is picked compared to the others (0 = never)
+#   name, description, icon: how it looks in /quests. {amount} works in the description.
+#   permission: only players with this permission can get the quest (optional)
+#   worlds: only count progress in these worlds (optional)
+#   rewards:
+#     money: Vault money
+#     commands: run from the console. {player} {uuid} {quest} work here.
+#     display: lines shown under "Rewards" in the menu
+
+daily:
+  miner:
+    type: BREAK_BLOCK
+    targets: [STONE, COBBLESTONE, DEEPSLATE, COBBLED_DEEPSLATE, ANDESITE, DIORITE, GRANITE, TUFF]
+    amount: 256
+    weight: 10
+    name: "<gray>Miner"
+    icon: STONE_PICKAXE
+    description:
+      - "<gray>Break {amount} stone blocks."
+    rewards:
+      money: 500
+      display:
+        - "<gold>$500"
+
+  lumberjack:
+    type: BREAK_BLOCK
+    targets: ["*_LOG", "*_STEM"]
+    amount: 64
+    weight: 10
+    name: "<#b5835a>Lumberjack"
+    icon: IRON_AXE
+    description:
+      - "<gray>Chop {amount} logs."
+    rewards:
+      money: 400
+      display:
+        - "<gold>$400"
+
+  ore-hunter:
+    type: BREAK_BLOCK
+    targets: ["*_ORE", ANCIENT_DEBRIS]
+    amount: 32
+    weight: 8
+    name: "<aqua>Ore hunter"
+    icon: IRON_ORE
+    description:
+      - "<gray>Mine {amount} ores of any kind."
+    rewards:
+      money: 750
+      commands:
+        - "give {player} diamond 1"
+      display:
+        - "<gold>$750"
+        - "<aqua>1 Diamond"
+
+  farmer:
+    type: BREAK_BLOCK
+    targets: [WHEAT, CARROTS, POTATOES, BEETROOTS, NETHER_WART]
+    amount: 128
+    weight: 8
+    name: "<yellow>Farmer"
+    icon: WHEAT
+    description:
+      - "<gray>Harvest {amount} ripe crops."
+    rewards:
+      money: 400
+      display:
+        - "<gold>$400"
+
+  builder:
+    type: PLACE_BLOCK
+    amount: 200
+    weight: 6
+    name: "<white>Builder"
+    icon: BRICKS
+    description:
+      - "<gray>Place {amount} blocks."
+    rewards:
+      money: 300
+      display:
+        - "<gold>$300"
+
+  zombie-slayer:
+    type: KILL_MOB
+    targets: [ZOMBIE, HUSK, DROWNED, ZOMBIE_VILLAGER]
+    amount: 25
+    weight: 10
+    name: "<dark_green>Zombie slayer"
+    icon: ROTTEN_FLESH
+    description:
+      - "<gray>Kill {amount} zombies."
+    rewards:
+      money: 500
+      display:
+        - "<gold>$500"
+
+  monster-hunter:
+    type: KILL_MOB
+    targets: [ZOMBIE, SKELETON, CREEPER, SPIDER, ENDERMAN, WITCH, SLIME]
+    amount: 40
+    weight: 8
+    name: "<red>Monster hunter"
+    icon: IRON_SWORD
+    description:
+      - "<gray>Kill {amount} hostile mobs."
+    rewards:
+      money: 600
+      display:
+        - "<gold>$600"
+
+  fisher:
+    type: FISH
+    amount: 15
+    weight: 8
+    name: "<blue>Fisher"
+    icon: FISHING_ROD
+    description:
+      - "<gray>Catch {amount} things while fishing."
+    rewards:
+      money: 400
+      display:
+        - "<gold>$400"
+
+  baker:
+    type: CRAFT
+    targets: [BREAD]
+    amount: 32
+    weight: 5
+    name: "<gold>Baker"
+    icon: BREAD
+    description:
+      - "<gray>Craft {amount} bread."
+    rewards:
+      money: 300
+      display:
+        - "<gold>$300"
+
+  smelter:
+    type: SMELT
+    targets: [IRON_INGOT, GOLD_INGOT, COPPER_INGOT]
+    amount: 64
+    weight: 6
+    name: "<white>Smelter"
+    icon: FURNACE
+    description:
+      - "<gray>Take {amount} ingots out of a furnace."
+    rewards:
+      money: 500
+      display:
+        - "<gold>$500"
+
+  breeder:
+    type: BREED
+    targets: [COW, SHEEP, PIG, CHICKEN]
+    amount: 10
+    weight: 6
+    name: "<light_purple>Breeder"
+    icon: WHEAT_SEEDS
+    description:
+      - "<gray>Breed {amount} farm animals."
+    rewards:
+      money: 350
+      display:
+        - "<gold>$350"
+
+  traveler:
+    type: WALK
+    amount: 2000
+    weight: 6
+    name: "<green>Traveler"
+    icon: LEATHER_BOOTS
+    description:
+      - "<gray>Walk {amount} blocks."
+    rewards:
+      money: 300
+      display:
+        - "<gold>$300"
+
+  regular:
+    type: PLAY_TIME
+    amount: 60
+    weight: 6
+    name: "<aqua>Regular"
+    icon: CLOCK
+    description:
+      - "<gray>Play for {amount} minutes."
+    rewards:
+      money: 300
+      display:
+        - "<gold>$300"
+
+  snacker:
+    type: CONSUME
+    amount: 20
+    weight: 4
+    name: "<#f4a460>Snacker"
+    icon: COOKED_BEEF
+    description:
+      - "<gray>Eat or drink {amount} times."
+    rewards:
+      money: 200
+      display:
+        - "<gold>$200"
+
+weekly:
+  deep-miner:
+    type: BREAK_BLOCK
+    targets: [DEEPSLATE, COBBLED_DEEPSLATE, TUFF]
+    amount: 2000
+    weight: 10
+    name: "<dark_gray>Deep miner"
+    icon: DIAMOND_PICKAXE
+    description:
+      - "<gray>Break {amount} deepslate or tuff blocks."
+    rewards:
+      money: 5000
+      commands:
+        - "give {player} diamond 5"
+      display:
+        - "<gold>$5,000"
+        - "<aqua>5 Diamonds"
+
+  diamond-digger:
+    type: BREAK_BLOCK
+    targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+    amount: 20
+    weight: 8
+    name: "<aqua>Diamond digger"
+    icon: DIAMOND
+    description:
+      - "<gray>Mine {amount} diamond ores."
+    rewards:
+      money: 6000
+      display:
+        - "<gold>$6,000"
+
+  exterminator:
+    type: KILL_MOB
+    amount: 300
+    weight: 10
+    name: "<red>Exterminator"
+    icon: NETHERITE_SWORD
+    description:
+      - "<gray>Kill {amount} mobs of any kind."
+    rewards:
+      money: 5000
+      display:
+        - "<gold>$5,000"
+
+  gladiator:
+    type: KILL_PLAYER
+    amount: 15
+    weight: 5
+    name: "<dark_red>Gladiator"
+    icon: GOLDEN_SWORD
+    description:
+      - "<gray>Kill {amount} players."
+    rewards:
+      money: 7500
+      display:
+        - "<gold>$7,500"
+
+  enchanter:
+    type: ENCHANT
+    amount: 15
+    weight: 6
+    name: "<light_purple>Enchanter"
+    icon: ENCHANTING_TABLE
+    description:
+      - "<gray>Enchant {amount} items."
+    rewards:
+      money: 4000
+      display:
+        - "<gold>$4,000"
+
+  angler:
+    type: FISH
+    amount: 100
+    weight: 6
+    name: "<blue>Angler"
+    icon: TROPICAL_FISH
+    description:
+      - "<gray>Catch {amount} things while fishing."
+    rewards:
+      money: 4000
+      display:
+        - "<gold>$4,000"
+
+  explorer:
+    type: WALK
+    amount: 20000
+    weight: 6
+    name: "<green>Explorer"
+    icon: COMPASS
+    description:
+      - "<gray>Walk {amount} blocks."
+    rewards:
+      money: 3500
+      display:
+        - "<gold>$3,500"
+
+  dedicated:
+    type: PLAY_TIME
+    amount: 600
+    weight: 6
+    name: "<aqua>Dedicated"
+    icon: CLOCK
+    description:
+      - "<gray>Play for {amount} minutes."
+    rewards:
+      money: 4000
+      display:
+        - "<gold>$4,000"
+
+  scholar:
+    type: GAIN_XP
+    amount: 5000
+    weight: 6
+    name: "<green>Scholar"
+    icon: EXPERIENCE_BOTTLE
+    description:
+      - "<gray>Collect {amount} experience points."
+    rewards:
+      money: 3500
+      display:
+        - "<gold>$3,500"
