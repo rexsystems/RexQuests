@@ -1,0 +1,10 @@
+{
+  "title": "RexQuests",
+  "slug": "rexquests",
+  "summary": "Daily and weekly quests for Paper, Purpur and Folia. Every player gets random quests from your pool and earns money and command rewards.",
+  "categories": [
+    "adventure",
+    "game-mechanics"
+  ],
+  "min_game_version": "1.21"
+}
