@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexQuests logo" width="128">
+</p>
+
 # RexQuests
 
 Daily and weekly quests for Paper, Purpur, and Folia. Every player gets a few random quests from a pool you write, sees them in `/quests`, and earns money and command rewards for finishing them.
