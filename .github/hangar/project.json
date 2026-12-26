@@ -1,0 +1,26 @@
+{
+  "name": "RexQuests",
+  "repo": "rexsystems/RexQuests",
+  "description": "Daily and weekly quests with a menu, rewards and placeholders",
+  "category": "gameplay",
+  "keywords": [
+    "quests",
+    "daily",
+    "weekly",
+    "missions"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
